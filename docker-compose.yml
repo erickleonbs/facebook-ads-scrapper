@@ -1,0 +1,32 @@
+services:
+  scrapper:
+    build: .
+    ports:
+      - "8000:8000"
+    shm_size: 2g
+    ipc: host
+    volumes:
+      - ./data:/data
+      - ./.env:/app/.env:ro
+    environment:
+      - API_PORT=8000
+      - API_TOKENS=${API_TOKENS}
+      - FB_ACCESS_TOKEN=${FB_ACCESS_TOKEN}
+      - BROWSER_POOL_SIZE=${BROWSER_POOL_SIZE:-2}
+      - PROXY_ENABLED=${PROXY_ENABLED:-false}
+      - PROXY_PROTOCOL=${PROXY_PROTOCOL:-socks5}
+      - PROXY_HOST=${PROXY_HOST:-127.0.0.1}
+      - PROXY_PORT=${PROXY_PORT:-1080}
+      - PROXY_USERNAME=${PROXY_USERNAME:-}
+      - PROXY_PASSWORD=${PROXY_PASSWORD:-}
+      - PROXY_STICKY_SECONDS=${PROXY_STICKY_SECONDS:-600}
+      - CAMOUFOX_HEADLESS=${CAMOUFOX_HEADLESS:-true}
+      - MAX_QUERIES_PER_SESSION=${MAX_QUERIES_PER_SESSION:-10}
+      - REDIS_HOST=${REDIS_HOST:-lilfy-redis}
+      - REDIS_PORT=${REDIS_PORT:-6379}
+    networks:
+      - lilfy-network
+
+networks:
+  lilfy-network:
+    external: true

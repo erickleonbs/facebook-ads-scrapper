@@ -1,0 +1,45 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+venv/
+.venv/
+
+# Environment
+.env
+
+# Output data
+data/*.json
+data/jobs/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+node_modules/
+.env.*
+*.env
+dist/
+build/
+target/
+.next/
+.nuxt/
+.expo/
+.dart_tool/
+*.log
+tmp/
+temp/
+ios/Pods/
+ios/.symlinks/
+android/.gradle/
+*.py[cod]
+env/
+temp_*
+*.mp4
+*.avi
+*.mov
+*.wav
